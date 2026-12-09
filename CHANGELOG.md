@@ -3,6 +3,12 @@
 All notable changes to VisionWin are documented here.
 Format loosely follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## [0.5.29] - 2026-12-09
+
+### Added
+
+- WhatsApp catalog template via ZapZap (unofficial open-source WhatsApp Web desktop client, Linux AppImage with verified SHA256). There is no official WhatsApp Linux client; the Windows version no longer works with Wine since Meta moved to MSIX/Microsoft Store distribution.
+
 ## [0.5.28] - 2026-12-09
 
 ### Added
