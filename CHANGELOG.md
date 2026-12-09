@@ -3,6 +3,12 @@
 All notable changes to VisionWin are documented here.
 Format loosely follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## [0.5.30] - 2026-12-09
+
+### Changed
+
+- Internal workflow documentation and credential paths were moved out of the published source tree; no functional changes.
+
 ## [0.5.29] - 2026-12-09
 
 ### Added
