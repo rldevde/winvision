@@ -3,6 +3,21 @@
 All notable changes to VisionWin are documented here.
 Format loosely follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## [0.5.27] - 2026-12-09
+
+### Added
+- Steam templates for Linux (native launcher archive) and Windows (Wine installer),
+  including deterministic executable detection.
+- New curated program templates: Discord, Visual Studio Code, Firefox and KeePassXC.
+- Catalog categories for games and programs, exposed through the public API and shown
+  in the desktop client catalog.
+- Program and game sections on the homepage plus a catalog kind filter.
+
+### Changed
+- Linux recipe generation now preserves archive extensions for dynamic download URLs
+  such as the Visual Studio Code endpoint.
+- Website copy now presents VisionWin as a Linux game and application manager.
+
 ## [0.5.26] - 2025-01-13
 
 ### Added
