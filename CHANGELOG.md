@@ -3,6 +3,13 @@
 All notable changes to VisionWin are documented here.
 Format loosely follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## [0.5.31] - 2026-12-09
+
+### Added
+
+- New program templates: Telegram Desktop, Thunderbird, Obsidian, Joplin and Bitwarden, all with verified download hashes.
+- Homepage section "Latest templates" highlighting the most recently added catalog entries in German and English.
+
 ## [0.5.30] - 2026-12-09
 
 ### Changed
