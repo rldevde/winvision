@@ -1,4 +1,12 @@
-# WinVision
+<p align="center">
+  <img src="assets/logo.png" alt="WinVision" width="420"/>
+</p>
+
+<h1 align="center">WinVision</h1>
+
+<p align="center">
+  <b>Linux game manager — Wine/Proton, native games and emulators in one UI.</b>
+</p>
 
 A Linux game manager — install and run Windows games through
 Wine/Proton/umu-run, plus native Linux games and emulators, all from a
@@ -42,3 +50,7 @@ sudo dpkg -i visionwin-desktop_*_amd64.deb
 ## Changes
 
 See [CHANGELOG.md](CHANGELOG.md) or the release notes of each version.
+
+<p align="center">
+  <img src="assets/icon.png" alt="" width="64"/>
+</p>
