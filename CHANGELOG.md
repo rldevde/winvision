@@ -3,6 +3,12 @@
 All notable changes to VisionWin are documented here.
 Format loosely follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## [0.5.35] - 2026-12-09
+
+### Changed
+
+- Visitor statistics moved from a mid-page homepage section into a compact footer line shown on all pages.
+
 ## [0.5.34] - 2026-12-09
 
 ### Added
