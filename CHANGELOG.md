@@ -3,6 +3,13 @@
 All notable changes to VisionWin are documented here.
 Format loosely follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## [0.5.33] - 2026-12-09
+
+### Added
+
+- New program templates: Ollama 0.40.21 (local LLM runtime, launches as managed server process) and LM Studio 0.4.30-2 AppImage.
+- tar.zst/tzst archives are now recognized in the client recipe factory, and the Telegram/Thunderbird executable paths were aligned between server and client recipes.
+
 ## [0.5.32] - 2026-12-09
 
 ### Added
