@@ -1,15 +1,15 @@
-# VisionWin
+# WinVision
 
-Ein Linux-Spiele-Manager — installiere und starte Windows-Spiele über
-Wine/Proton/umu-run sowie native Linux-Spiele und Emulatoren, alles aus
-einer Oberfläche. Kuratierter Katalog mit Vorlagen für u. a. Battle.net,
-Epic Games Launcher, GOG Galaxy, Ubisoft Connect, EA app, PCSX2 und viele mehr.
+A Linux game manager — install and run Windows games through
+Wine/Proton/umu-run, plus native Linux games and emulators, all from a
+single UI. A curated catalog ships templates for Battle.net,
+Epic Games Launcher, GOG Galaxy, Ubisoft Connect, EA app, PCSX2 and many more.
 
-**Website & Katalog:** https://visionwin.raidos.net
+**Website & catalog:** https://visionwin.raidos.net
 
 ## Installation (Ubuntu/Debian)
 
-### Über das APT-Repository (empfohlen)
+### Via APT repository (recommended)
 
 ```bash
 curl -fsSL https://visionwin.raidos.net/apt/KEY.gpg | sudo gpg --dearmor -o /usr/share/keyrings/visionwin.gpg
@@ -18,27 +18,27 @@ echo "deb [signed-by=/usr/share/keyrings/visionwin.gpg] https://visionwin.raidos
 sudo apt update && sudo apt install visionwin-desktop
 ```
 
-### Manuell (.deb)
+### Manual (.deb)
 
-Das jeweils aktuelle Paket gibt es unter
-[Releases](../../releases) — herunterladen und installieren:
+Grab the latest package from
+[Releases](../../releases) and install it:
 
 ```bash
 sudo dpkg -i visionwin-desktop_*_amd64.deb
 ```
 
-## Funktionen
+## Features
 
-- Katalog mit Installationsvorlagen (Lutris-kompatibel) und Rezept-Installern
-- Lokale Spielebibliothek mit Covers, Kategorien, Suche und Spielzeit-Tracking
-- Prefix-Verwaltung: EXE im Prefix starten, regedit, drive_c öffnen
-- Runner-Verwaltung: GE-Proton/Wine-Downloads, Emulator-Erkennung,
-  Ein-Klick-Einrichtung aller Abhängigkeiten
-- Prozesse-Tab: laufende Wine-/Proton-/Emulator-Prozesse mit CPU/RAM/VRAM,
-  einzeln oder pro Prefix beendbar
-- Steam- und Lutris-Import, Desktop-/Menü-Shortcuts pro Spiel
-- Deutsch/Englisch umschaltbar, Tray-Icon, Single-Instance
+- Catalog with install templates (Lutris-compatible) and recipe installers
+- Local game library with covers, categories, search and playtime tracking
+- Prefix management: run EXEs inside a prefix, regedit, open drive_c
+- Runner management: GE-Proton/Wine downloads, emulator detection,
+  one-click setup of all dependencies
+- Processes tab: running Wine/Proton/emulator processes with CPU/RAM/VRAM,
+  killable individually or per prefix
+- Steam and Lutris import, per-game desktop/menu shortcuts
+- German/English UI switch, tray icon, single-instance guard
 
-## Änderungen
+## Changes
 
-Siehe [CHANGELOG.md](CHANGELOG.md) bzw. die Release-Notes der einzelnen Versionen.
+See [CHANGELOG.md](CHANGELOG.md) or the release notes of each version.

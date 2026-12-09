@@ -1,104 +1,106 @@
 # Changelog
 
-Alle nennenswerten Änderungen an VisionWin werden hier dokumentiert.
-Format angelehnt an [Keep a Changelog](https://keepachangelog.com/de/1.1.0/).
+All notable changes to VisionWin are documented here.
+Format loosely follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [0.5.26] - 2025-01-13
 
-### Neu
-- **Prozesse-Tab**: In-App-Taskmanager für Wine-/Proton-/Emulator-Prozesse.
-  Listet alle laufenden Spielprozesse inkl. verwaister Reste nach Abstürzen,
-  gruppiert nach WINEPREFIX, mit CPU-, RAM- und VRAM-Verbrauch (nvidia-smi).
-- „Beenden" pro Prozess (SIGTERM mit SIGKILL-Eskalation), „Prefix beenden"
-  (wineserver -k + Aufräumen) und „Alle beenden" für hängende Launcher.
+### Added
+- **Processes tab**: in-app task manager for Wine/Proton/emulator processes.
+  Lists all running game processes including orphans left behind by crashes,
+  grouped by WINEPREFIX, with CPU, RAM and VRAM usage (via nvidia-smi).
+- "Kill" per process (SIGTERM with SIGKILL escalation), "Kill prefix"
+  (wineserver -k + cleanup) and "Kill all" for stuck launchers.
 
 ## [0.5.25] - 2025-01-13
 
-### Behoben
-- PCSX2-Erkennung unter Ubuntu: Binary heißt dort `pcsx2-qt`.
-- Runner „Native Linux" wird nicht mehr fälschlich als „fehlt" angezeigt.
+### Fixed
+- PCSX2 detection on Ubuntu: the distro package installs `pcsx2-qt`.
+- The "Native Linux" runner no longer shows as "missing".
 
 ## [0.5.24] - 2025-01-13
 
-### Behoben
-- `StartupWMClass` in der .desktop-Datei: GNOME zeigt jetzt das App-Icon
-  in der Taskleiste.
+### Fixed
+- `StartupWMClass` in the .desktop file: GNOME now shows the app icon
+  in the taskbar.
 
 ## [0.5.23] - 2025-01-13
 
-### Neu
-- Neues VisionWin-Logo: App-Icon, Fenster-Icon, Homepage (Navbar, Hero, Favicon).
-- Tray-Icon (StatusNotifier) mit „Öffnen"/„Beenden"-Menü.
-- Single-Instance: zweiter App-Start fokussiert das vorhandene Fenster
-  statt ein zweites zu öffnen.
+### Added
+- New VisionWin logo: app icon, window icon, homepage (navbar, hero, favicon).
+- Tray icon (StatusNotifier) with "Open"/"Quit" menu.
+- Single instance: launching the app a second time focuses the existing
+  window instead of opening another one.
 
 ## [0.5.22] - 2025-01-13
 
-### Behoben
-- Doppelstart-Schutz pro Spiel (Lock-Datei): verhindert zwei gleichzeitige
-  Instanzen desselben Spiels aus GUI und Desktop-Icons — behebt
-  „container locked"-Fehler bei Battle.net/World of Warcraft.
+### Fixed
+- Per-game launch guard (lock file): prevents two concurrent instances of
+  the same game from GUI and desktop shortcuts — fixes the "container locked"
+  error in Battle.net / World of Warcraft.
 
 ## [0.5.21] - 2025-01-13
 
-### Neu
-- Konto-Panel nach Login: Sync-Button und Liste eigener Einreichungen
-  mit Status und Review-Notizen.
+### Added
+- Account panel after login: sync button and a list of the user's own
+  submissions with status and review notes.
 
 ## [0.5.20] - 2025-01-13
 
-### Neu
-- Live-Serverstatus in der Navigation: Online/Offline-Anzeige mit
-  Antwortzeit und Serverversion, aktualisiert alle 60 s.
-- Server-URL im Header ist nicht mehr editierbar.
+### Added
+- Live server status in the navigation panel: online/offline indicator with
+  response time and server version, refreshed every 60 s.
+- The server URL in the header is no longer editable.
 
 ## [0.5.19] - 2025-01-13
 
-### Behoben
-- Desktop-Shortcuts nutzen jetzt Themed-Icons (`visionwin-<slug>` in
-  `~/.local/share/icons`) statt absoluter Pfade — echte Cover-Bilder
-  statt generischem Zahnrad unter GNOME.
+### Fixed
+- Desktop shortcuts now use themed icons (`visionwin-<slug>` in
+  `~/.local/share/icons`) instead of absolute paths — real cover art
+  instead of a generic gear under GNOME.
 
 ## [0.5.18] - 2025-01-13
 
-### Neu
-- „Alle Runner einrichten": Ein-Klick-Installation aller Systempakete,
-  Emulatoren, GE-Proton-Builds, umu-run und Lutris-Runtime (idempotent).
+### Added
+- "Set up all runners": one-click installation of all system packages,
+  emulators, GE-Proton builds, umu-run and the Lutris runtime (idempotent).
 
 ## [0.5.17] - 2025-01-13
 
-### Behoben
-- Rezept-Installer (`visionwin-installer/v1`) auf Proton-Kurs gebracht:
-  echtes `umu createprefix` für die Prefix-Initialisierung, `PROTONPATH`
-  bei Install und Start, `runinprefix`-Verb für `wine-msi`
-  (MSI-Installationen laufen jetzt, E2E-getestet).
-- `epic-games-launcher`: EXE-Pfad im Manifest korrigiert.
+### Fixed
+- Recipe installers (`visionwin-installer/v1`) brought on par with Proton:
+  real `umu createprefix` for prefix initialization, `PROTONPATH` on both
+  install and launch, `runinprefix` verb for `wine-msi`
+  (MSI installs now work; verified end-to-end).
+- `epic-games-launcher`: fixed the exe path in the manifest.
 
 ## [0.5.16] - 2025-01-13
 
-### Neu
-- Headless-Modus `--run <slug>`: Desktop-/Menü-Icons starten Spiele ohne
-  App-Fenster; Installationen legen automatisch Shortcuts an.
+### Added
+- Headless `--run <slug>` mode: desktop/menu icons launch games without
+  the app window; installs create shortcuts automatically.
 
-### Geändert
-- Download-Cache heißt jetzt `installer-cache` (statt `lutris-cache`).
+### Changed
+- Download cache renamed to `installer-cache` (was `lutris-cache`).
 
-### Behoben
-- Proton-Starts hängen nicht mehr: installierte GE-Proton-Builds werden
-  bevorzugt, gepinnte Versionen aufgelöst, `write_json`-Schritte bei
-  jedem Start neu angewendet.
+### Fixed
+- Proton launches no longer hang: installed GE-Proton builds are preferred,
+  pinned versions are resolved, and `write_json` steps are re-applied
+  on every launch.
 
-## [0.5.x] - 2024-12 bis 2025-01
+## [0.5.x] - 2024-12 to 2025-01
 
-### Zusammengefasst
-- Lutris-Kompatibilitätsschicht: Script-Interpreter, 1:1-Config-Übernahme,
-  `manual_command`, GPU-Auswahl, Killswitch, Tastaturlayout, Discord-Presence.
-- Bibliothek: Favoriten/Versteckt/Kategorien, Suche/Filter/Sortierung,
-  Kachelansicht mit Covers, eigenes Artwork, Spielzeit-Tracking.
-- Prefix-Tools: EXE im Prefix starten, drive_c öffnen, regedit.
-- Steam-Import (libraryfolders.vdf + appmanifests), Lutris-DB-Import.
-- Runner-Verwaltung: GE-Proton- und Wine-Downloads (lutris.net), Runtime-Update.
-- Installer: 45+ echte Lutris-Skripte + Rezept-Templates für Battle.net,
-  Epic, GOG Galaxy, Ubisoft Connect, EA app u. v. m.
-- Deinstallieren mit Ordner/Prefix-Bereinigung, Shortcuts pro Spiel.
-- Bibliotheks-Sync (opt-in, nach Login), Einreichungs-Workflow mit Moderation.
+### Summary
+- Lutris compatibility layer: script interpreter, 1:1 config takeover,
+  `manual_command`, GPU selection, killswitch, keyboard layout,
+  Discord presence.
+- Library: favorites/hidden/categories, search/filter/sort, tile view with
+  covers, custom artwork, playtime tracking.
+- Prefix tools: run EXE inside the prefix, open drive_c, regedit.
+- Steam import (libraryfolders.vdf + appmanifests), Lutris DB import.
+- Runner management: GE-Proton and Wine downloads (lutris.net),
+  runtime updates.
+- Installers: 45+ real Lutris scripts plus recipe templates for Battle.net,
+  Epic, GOG Galaxy, Ubisoft Connect, EA app and more.
+- Uninstall with folder/prefix cleanup, per-game shortcuts.
+- Library sync (opt-in, after login), submission workflow with moderation.
