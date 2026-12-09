@@ -3,6 +3,13 @@
 All notable changes to VisionWin are documented here.
 Format loosely follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## [0.5.36] - 2026-12-09
+
+### Added
+
+- New Wine program templates: Rockstar Games Launcher (with an honest note that GTA Online is blocked by anti-cheat), Notepad++ 8.9.9.1, foobar2000 2.25.2 and Mp3tag 3.05, all with verified download hashes except the live Rockstar installer URL.
+- Launch executables for the new Windows templates are aligned between server and client recipe factories.
+
 ## [0.5.35] - 2026-12-09
 
 ### Changed
