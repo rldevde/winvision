@@ -3,6 +3,15 @@
 All notable changes to VisionWin are documented here.
 Format loosely follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## [0.5.34] - 2026-12-09
+
+### Added
+
+- Privacy-friendly website visitor statistics: anonymous page view counting with bot filtering, referrer domains and daily unique visitor estimation via rotating salted hashes (no IP addresses ever stored).
+- Public totals on the homepage (total views, monthly views, visitors today) in German and English.
+- Extended admin statistics page with top pages, referrer domains, bot counts and a 30-day view.
+- Privacy policy documents the new anonymous website statistics.
+
 ## [0.5.33] - 2026-12-09
 
 ### Added
