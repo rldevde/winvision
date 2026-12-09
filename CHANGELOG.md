@@ -3,6 +3,17 @@
 All notable changes to VisionWin are documented here.
 Format loosely follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## [0.5.28] - 2026-12-09
+
+### Added
+
+- Flatpak packaging for Flathub: manifest, AppStream metadata, desktop file and pinned offline NuGet sources (dotnet 10, freedesktop 26.08)
+- `flatpak-spawn --host` integration: inside Flatpak, games, Wine runners, installers and prefix tools execute on the host while the GUI stays sandboxed
+- User data resolves to the real host home directory inside Flatpak so existing libraries and imports keep working
+- MIT license file
+- Source tarball release asset (`visionwin-source-<version>.tar.gz`) as the publicly fetchable Flathub build source
+- Application screenshot for store metadata, hosted on the project server
+
 ## [0.5.27] - 2026-12-09
 
 ### Added
