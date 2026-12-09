@@ -3,6 +3,12 @@
 All notable changes to VisionWin are documented here.
 Format loosely follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## [0.5.32] - 2026-12-09
+
+### Added
+
+- New program templates: Nextcloud Desktop 35.0.5, OnlyOffice Desktop Editors 10.0.0, Krita 5.3.5 and Audacity 4.0.2, all as official Linux AppImages with verified download hashes.
+
 ## [0.5.31] - 2026-12-09
 
 ### Added
