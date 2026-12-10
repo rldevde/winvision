@@ -3,6 +3,12 @@
 All notable changes to VisionWin are documented here.
 Format loosely follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## [0.5.38] - 2026-12-10
+
+### Fixed
+
+- HEAD requests no longer return 404 for all GET resources. Crawlers and AI fetchers that probe robots.txt, sitemap.xml or pages with HEAD first now receive correct 200 responses with matching Content-Length headers.
+
 ## [0.5.37] - 2026-12-10
 
 ### Added
