@@ -21,7 +21,7 @@ Epic Games Launcher, GOG Galaxy, Ubisoft Connect, EA app, PCSX2 and many more.
 
 ```bash
 curl -fsSL https://visionwin.raidos.net/apt/KEY.gpg | sudo gpg --dearmor -o /usr/share/keyrings/visionwin.gpg
-echo "deb [signed-by=/usr/share/keyrings/visionwin.gpg] https://visionwin.raidos.net/apt stable main" \
+echo "deb [arch=amd64 signed-by=/usr/share/keyrings/visionwin.gpg] https://visionwin.raidos.net/apt stable main" \
   | sudo tee /etc/apt/sources.list.d/visionwin.list
 sudo apt update && sudo apt install visionwin-desktop
 ```
