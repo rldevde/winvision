@@ -3,6 +3,16 @@
 All notable changes to VisionWin are documented here.
 Format loosely follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## [0.5.37] - 2026-12-10
+
+### Added
+
+- Detailed product knowledge page at /features (German and English) with feature list, security model, privacy notes, installation instructions and an FAQ section including FAQPage structured data.
+- llms.txt machine-readable knowledge file for AI systems at /llms.txt.
+- robots.txt explicitly welcomes AI crawlers (GPTBot, ClaudeBot, PerplexityBot and others).
+- Enriched Schema.org structured data: SoftwareApplication now includes license, feature list, screenshot, download URLs and authorship, plus a WebSite entity.
+- /features added to navigation and sitemap.
+
 ## [0.5.36] - 2026-12-09
 
 ### Added
