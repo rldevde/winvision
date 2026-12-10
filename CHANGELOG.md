@@ -3,6 +3,13 @@
 All notable changes to VisionWin are documented here.
 Format loosely follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## [0.5.39] - 2026-12-10
+
+### Added
+
+- Machine-readable project information page at /ai-info with structured facts (purpose, features, supported distributions, installation, API endpoints, project status, official links) in German and English, plus a JSON variant at /ai-info.json.
+- llms.txt now references the machine-readable project fact endpoints.
+
 ## [0.5.38] - 2026-12-10
 
 ### Fixed
