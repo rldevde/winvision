@@ -3,6 +3,19 @@
 All notable changes to VisionWin are documented here.
 Format loosely follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## [0.5.41] - 2026-12-11
+
+### Added
+
+- Player level derived from total playtime (Newcomer to Demigod) shown on the account page and in the client account panel.
+- Quest log with progress bar: email confirmed, first game, one hour played, first rating, first submission, night shift.
+- Game-o-mat ("Spiel-O-Mat") on the account page and in the client: picks a random game from your library; dust-collector mode prefers never-played or longest-untouched titles.
+- "New in catalog" notice: counts catalog templates created since your previous login.
+- Library health: warns on the account page and in the client when games in your library were recently reported as broken by the community.
+- Avatar emoji picker (16 choices) on the account page and in the client, stored per account and shown next to the username.
+- Password change on the account page (current + new + confirm) and via API.
+- New API endpoints: GET /api/v1/account/spin, POST /api/v1/account/avatar, POST /api/v1/account/password; the account overview response now includes level, quests, newInCatalog, health and avatar data.
+
 ## [0.5.40] - 2026-12-11
 
 ### Added
