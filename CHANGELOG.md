@@ -3,6 +3,14 @@
 All notable changes to VisionWin are documented here.
 Format loosely follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## [0.5.40] - 2026-12-11
+
+### Added
+
+- Account overview on the website at /account and in the desktop app: library statistics (game count, total playtime, most played games, installed runner count), earned badges with tiers (Pioneer, Collector, Marathon, Timelord, Multiboot, Steam importer, Night owl), active session management with revoke, JSON data export and password-confirmed account deletion.
+- Community ratings for catalog templates: signed-in users can mark an entry as "works" or "broken" on the website and in the app's catalog detail panel; aggregate counts are shown on catalog cards and via the API.
+- New API endpoints: GET /api/v1/account/overview, POST and DELETE /api/v1/catalog/{slug}/rating, GET /api/v1/account/export, POST /api/v1/account/delete and POST /api/v1/account/sessions/revoke.
+
 ## [0.5.39] - 2026-12-10
 
 ### Added
