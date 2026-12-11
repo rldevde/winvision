@@ -3,6 +3,16 @@
 All notable changes to VisionWin are documented here.
 Format loosely follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## [0.5.42] - 2026-12-11
+
+### Added
+
+- Fun facts on the account page and in the client: membership days, last played game, favorite runner, playtime percentile compared to other library users and the longest-neglected game.
+- Recommendations: "players with similar libraries also own…" — collaborative filtering over synced libraries, linked into the public catalog.
+- Public profile pages at /u/<username> (opt-in): avatar, level, badges, game count and top games — never email or library details. Toggle on the account page.
+- Wishlist: heart button on catalog detail pages and in the client detail panel, wishlist panel on the account page, heart marker on catalog cards; new endpoints POST /api/v1/wishlist and GET /api/v1/wishlist.
+- Three new badges: Early Bird (played 5-9 AM), Weekend Warrior (2/5/10 games played on weekends) and One-Game Army (one game makes up 60%+ of playtime).
+
 ## [0.5.41] - 2026-12-11
 
 ### Added
