@@ -3,6 +3,13 @@
 All notable changes to VisionWin are documented here.
 Format loosely follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## [0.5.43] - 2026-12-11
+
+### Added
+
+- User dashboard at /dashboard: greeting with avatar and level, stat cards (games, playtime, badges, quest progress), up-next panel with last-played and game-o-mat buttons, recommendations, wishlist and badge overview.
+- Navigation dropdowns (CSS-only, no JavaScript): catalog menu with games/programs/submit, account menu with dashboard, library, settings, public profile link and sign-out, admin menu with all admin sections. The signed-in user's avatar emoji shows in the account menu.
+
 ## [0.5.42] - 2026-12-11
 
 ### Added
