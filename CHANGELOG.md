@@ -3,6 +3,14 @@
 All notable changes to VisionWin are documented here.
 Format loosely follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## [0.5.44] - 2026-12-12
+
+### Fixed
+
+- Battle.net settings (e.g. "minimize to tray on close") no longer revert: installer write_json steps targeted the Linux username under drive_c/users/, but proton/umu prefixes actually run as steamuser — the reapply mechanism now redirects users/<name> to the prefix's real wine user directory, writes Client.HideOnClose to Battle.net.config and merges it into the per-machine hash configs (wildcard support in write_json file paths).
+- Multiple WoW windows no longer freeze each other: PROTON_USE_XALIA=0 is set for the Battle.net template — the xalia gamepad-UI hook is known to stall additional game windows.
+- write_json at install time skips wildcard paths without matches instead of creating literal files.
+
 ## [0.5.43] - 2026-12-11
 
 ### Added
