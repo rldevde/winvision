@@ -5,6 +5,12 @@ Format loosely follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+## [0.6.5] - 2026-12-24
+
+### Changed
+
+- Website: the homepage screenshots are now a wide touch-friendly slider with previous/next controls, dots, keyboard navigation and optional autoplay. Images keep their natural 1280×820 aspect ratio instead of being squeezed into small cards.
+
 ## [0.6.4] - 2026-12-24
 
 ### Fixed
