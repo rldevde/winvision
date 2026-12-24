@@ -3,6 +3,50 @@
 All notable changes to VisionWin are documented here.
 Format loosely follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## [Unreleased]
+
+## [0.6.0] - 2026-12-24
+
+The desktop client is now the native Rust application (previously .NET/Avalonia). It reads the same `library.json`/`settings.json`, so existing libraries, shortcuts and accounts keep working.
+
+### Added
+
+- Rust client: games that are already running are recognised again after VisionWin restarts (Wine games via the processes of their prefix, native games via their executable, shortcut launches via the pid lock); playtime keeps counting and the Stop button works.
+- Homepage: new screenshot gallery of the Rust client, updated client description.
+- Packaging: the `visionwin-desktop` package now ships the Rust binary (`/usr/bin/visionwin`), a desktop entry with hicolor icons and a compatibility link `/opt/visionwin/desktop/VisionWin.Desktop` so shortcuts created by older versions keep working.
+- Rust client: settings are now tabs (General, Account, Runners, Lutris & import, System). The server address is fixed and neither visible nor editable; only the server status (online/offline) is shown in the header and in General. Account area for signed-in users with Overview (stats, badges, quests, Spiel-O-Mat, wishlist, recommendations, export), Profile (avatar, public profile), Sessions (sign out other sessions) and Security (password, delete account); data loads automatically.
+- Server: `POST /api/v1/account/sessions/revoke` and `POST /api/v1/account/profile`, `profilePublic` in the account overview.
+- Server and Rust client: connect the app to a website account via the browser (device flow). The app shows a short code and opens `/link?code=…`; the signed-in user confirms on the homepage, the app receives its session token (once). New endpoints `POST /api/v1/auth/device/start` and `/poll`, page `/link`, and a "Connect the app" box on the account page.
+- Rust client: tray icon (StatusNotifierItem, menu: open/quit) and automatic desktop integration (user-level `.desktop` file and hicolor icons) so the taskbar/dock shows the VisionWin icon; header shows only the logo with a crisp pre-scaled image.
+- Rust client: app icon (window/taskbar) and logo in the header, welcome screen with quick actions (catalog, Steam/Lutris import) for an empty library, single-instance guard for the GUI, process groups show the game name instead of `pfx`.
+- Rust client: automatic one-off dependency setup at start (system packages via pkexec, user-local umu-run from GitHub, first Proton runner from the catalog) and a full "set up all" job; `which` also searches `/usr/games`, `~/.local/bin` and the VisionWin umu directory.
+- Rust client: uninstall moves folders to the trash (`gio trash`) with the C# safety check against library roots and folders of other games; missing covers are fetched from lutris.net; re-importing from Lutris updates existing entries and keeps the larger playtime; Discord app id is read from the Lutris config.
+- Rust client: Lutris game launch path ported from the C# client (`LutrisLaunchBuilder`/`LaunchLutrisGameAsync`) — games with a Lutris config now launch through the full pipeline: wine/proton resolution, DLL component setup (DXVK/VKD3D/NVAPI/d3d_extras), once-per-prefix registry application with hash marker, prelaunch/postexit commands, systemd-inhibit, xrandr display switching and restore, compositor stop/restore, us-keyboard layout, antimicro profiles, killswitch files, exclude/include process monitoring and complete session cleanup. Battle.net uses this path.
+- Rust client Lutris installer parity: `execute` supports env and return_code, `input_menu` fills INPUT_-prefixed variables, `insert_disc` asks for a disc folder via native picker, `write_reg` writes REGEDIT4 files into the prefix. `N/A` file sources (e.g. purchased GOG archives) now ask the user for a local file via native dialog instead of aborting, matching `RequestFileAsync` in the C# client.
+- Rust client: headless `--run` (desktop shortcuts) now uses the full Lutris pipeline for games with a Lutris config — previously shortcuts bypassed the Lutris environment entirely.
+- Rust client: the lock file (run/<slug>.lock) is now honored and written by GUI launches too, so a game started via shortcut can't be double-started from the GUI and vice versa.
+- Rust client: playtime and last-played are written back into the Lutris database (pga.db) for games imported from Lutris, so Lutris shows the same state (WriteBackLutrisPlaytime).
+- Rust client: Lutris configuration editor shows the launch command preview (environment, working directory, command line) and the option list with applied/stored-only annotations, matching the C# editor.
+- Rust client completed to full feature parity with the C# client: log tab with copy/clear, Lutris runtime updates from lutris.net (DXVK/VKD3D into ~/.local/share/lutris) and Lutris wine builds, list/tile view toggle in the library, prefilled template submission from catalog entries, own submissions with moderation status, cooperative cancellation of running installations, Lutris installer update checks against lutris.net, hide/unhide games, playtime editing, custom covers, random game picker, wine explorer, password change, avatar selection, session list, and a Lutris configuration editor (raw JSON, mirrored into the library fields both ways) including manual_command script execution.
+- Rust client brought to functional parity with the C# client for daily use: game configuration editor, menu and desktop shortcuts with headless `--run`, move and uninstall (inside VisionWin data only), native file dialogs, Wine tools (winecfg, regedit, winetricks, prefix folder, run EXE in prefix), system info, runner catalog with SHA256-verified installs, Discord presence, anonymous telemetry (opt-out), catalog ratings and wishlist, account overview, template submission, account creation, Lutris library import and local YAML scripts, and lutris.net search.
+- Rust client installer: archives may contain symlinks whose target stays inside the archive (GE-Proton needs them).
+- Rust client installer: installs `visionwin-installer/v1` and `lutris-script/v1` catalog templates with SHA256 checks, a whitelist of actions, shell commands only after confirmation in the install window, and re-applies Battle.net `write_json` tweaks before every launch.
+- Rust client: account data export (JSON), account deletion with password confirmation, and playtime that keeps counting while Wine processes of the prefix still run.
+- Rust client: GPU detection by PCI vendor for NVIDIA, AMD and Intel. `nvidia-smi` runs only on NVIDIA systems; AMD usage and VRAM come from sysfs, per-process VRAM from DRM fdinfo. Missing values show as "–".
+- Rust client: new flat colour palette (warm graphite, amber, sage, terracotta) replacing the neon look.
+- Rust client: sign in with the VisionWin account (shared token with the C# client), library sync and sign-out.
+- Rust client: cover art in the library, local Steam library import, winetricks tasks in Lutris scripts when winetricks is installed.
+- Rust version of the Linux client in `RustVersion/` (egui/eframe): dark gaming UI with library tiles, detail panel, add-game dialog, process monitor (CPU/RAM/VRAM, grouped by Wine prefix, kill per process/prefix/all), catalog browser and settings. Shares `library.json` and `settings.json` with the C# client.
+
+### Fixed
+
+- Rust client: games installed from the catalog now get their cover (catalog icon, PNG/JPEG/ICO; then lutris.net), menu and desktop shortcuts are created automatically after install with the cover as themed icon `visionwin-<slug>` (was the generic `visionwin` name that no theme provides), desktop launchers are marked trusted via `gio` so GNOME shows them, and existing games without launchers are backfilled once.
+- Website/app logo: the 256/512 px icons were a sloppy crop with cut-off lettering; regenerated cleanly from the full logo.
+- Rust client: settings that were lost — the library is reloaded when another instance (shortcut launch, old client) changed it, so stale in-memory data no longer overwrites playtime and edits; headless runs patch only their own game's playtime into a freshly loaded library; switches and language save immediately; the launch lock file is `run/<slug>.pid` like the C# client (was `.lock`, so shortcut launches were not detected); a second Wine session is no longer started into a prefix that is already running (it re-ran Proton prefix updates and `write_json` against the live Battle.net).
+- Rust client: downloads from hosts that answer unknown user agents with an HTML page (e.g. winscp.net) are retried with a neutral agent; an HTML answer is reported as an error instead of a misleading SHA256 failure.
+- Rust client: the wine session monitor now matches the C# one (Proton `<prefix>/pfx` prefixes, argv[0] names, session services ignored, grace polls), so `exclude_processes` (Battle.net Agent.exe) and playtime tracking actually trigger; simple launch path sets ESYNC/FSYNC/DXVK variables like the C# launcher.
+- Rust client: a library file that cannot be parsed is backed up as `library.json.corrupt-<time>` and broken entries are skipped instead of silently starting with an empty library (the next save would have overwritten it); failed catalog icons show a letter tile instead of a warning symbol.
+
 ## [0.5.44] - 2026-12-12
 
 ### Fixed
