@@ -5,6 +5,12 @@ Format loosely follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+## [0.6.4] - 2026-12-24
+
+### Fixed
+
+- Rust client: create missing wine prefix directories before launch; plain system wine cannot create missing parent directories itself on the first run.
+
 ## [0.6.3] - 2026-12-24
 
 ### Fixed
