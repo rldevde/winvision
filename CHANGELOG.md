@@ -5,6 +5,13 @@ Format loosely follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+## [0.6.3] - 2026-12-24
+
+### Fixed
+
+- Rust client: use the stored runner executable (`runnerExecutablePath`) when launching wine games, so imported/custom wine runners still work when they are no longer visible in the standard runner directories; explicit umu paths are honored for Proton games.
+- Rust client: Bottles imports carry over DXVK/esync/fsync/gamemode settings and bottle environment variables, and system-wine bottles can launch through the host `wine` binary.
+
 ## [0.6.2] - 2026-12-24
 
 ### Added
