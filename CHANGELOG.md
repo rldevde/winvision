@@ -5,6 +5,17 @@ Format loosely follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+## [0.6.2] - 2026-12-24
+
+### Added
+
+- Rust client: Flatpak game import from exported desktop entries; entries in the Game category become native `flatpak run` library games with their exported icon where available.
+- Rust client: Bottles import for programs registered in `bottle.yml` (native and Flatpak Bottles paths, including custom bottle locations). Bottles wine runners are detected from Bottles' runner directory and reused for direct launches.
+
+### Verified
+
+- Rust client: a real GE-Proton/umu game launch was exercised end to end in an isolated prefix: process startup, exit-code propagation, playtime accounting and lock cleanup all work with real Wine.
+
 ## [0.6.1] - 2026-12-24
 
 ### Added
