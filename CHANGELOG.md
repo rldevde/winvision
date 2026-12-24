@@ -5,6 +5,37 @@ Format loosely follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+## [0.6.1] - 2026-12-24
+
+### Added
+
+- Rust client: Heroic Games Launcher import for installed Epic (legendary) and GOG games, including wine prefix and runner version where Heroic stores them.
+- Rust client: prefix management in the game details — prefix size, compressed backups under `backups/`, and restoring the newest backup without deleting the current prefix (it is moved aside first).
+- Rust client: game log viewer for `logs/<game>.log` with refresh and copy actions.
+- Rust client: crash logging (`logs/crash.log`) and a "copy error report" action containing version, system, runner, recent log and crash details.
+- Rust client: optional close-to-tray behaviour when a tray host is available; quitting from the tray still exits the app.
+- Rust client: catalog filters for games/programs, runner family and entries that are not installed yet.
+- Rust client: update hints when the catalog contains a newer template version than the installed one, plus a client update hint derived from the server version.
+- Server: automatic consistent SQLite backups once per day (kept for 14 days) and stricter throttling of the browser device-link flow; the account page now explicitly lists connected devices and sessions.
+- CI: `scripts/ci.sh` runs the Rust and server test suites locally or on a runner with low process priority; a GitHub Actions workflow runs the same checks plus a server package smoke build.
+- Rust client: savegame backups for common Wine save locations (`Saved Games`, `Documents/My Games`, `AppData/LocalLow`) with restore; the current saves are backed up automatically before restoring. Signed-in users can upload/download the newest save archive to their account (50 MiB per game, 200 MiB account quota) via new authenticated `/api/v1/saves` endpoints.
+- Rust client: one-click prefix refresh (`wineboot -u`) and simple performance options in the game editor/add dialog: gamescope fullscreen, FSR upscaling and an FPS limit in addition to gamemode/MangoHud/ESYNC/FSYNC.
+- Rust client: catalog filters for wishlist entries and community-rated working entries; community rating counts are shown in the details of installed catalog games.
+- Website: the download page shows release status (server state/version, current client package version, size and date) and links to the public release notes.
+
+### Fixed
+
+- Rust client: the header is horizontally scrollable in narrow windows instead of clipping status information.
+
+### Changed
+
+- Flatpak packaging now builds the native Rust client instead of the .NET/Avalonia client, using the freedesktop rust-stable SDK extension and pinned offline crate sources. Host integration uses `flatpak-spawn --host` for games, Wine runners, installers and system tools, while user data stays in the real home directory.
+
+### Removed
+
+- Legacy C#/.NET client source tree, solution, xUnit tests and dotnet/flatpak packaging inputs. The Rust implementation in `RustVersion/` is now the only desktop client source.
+
+
 ## [0.6.0] - 2026-12-24
 
 The desktop client is now the native Rust application (previously .NET/Avalonia). It reads the same `library.json`/`settings.json`, so existing libraries, shortcuts and accounts keep working.
